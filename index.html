@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وقت الصبر 🌳💗</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --midnight: #0a0f1f;
+            --navy: #111a30;
+            --navy-light: #16213d;
+            --soft-white: #f6f3ec;
+            --olive: #8a9a5b;
+            --olive-dark: #5e6c3c;
+            --gold: #d4af6a;
+            --gold-bright: #f0cf8f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(ellipse 120% 80% at 50% -10%, #1a2440 0%, var(--midnight) 55%, #060910 100%);
+            color: var(--soft-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 20% 30%, rgba(212, 175, 106, .5), transparent),
+                radial-gradient(1px 1px at 70% 20%, rgba(246, 243, 236, .4), transparent),
+                radial-gradient(1.5px 1.5px at 40% 70%, rgba(212, 175, 106, .35), transparent),
+                radial-gradient(1px 1px at 85% 60%, rgba(246, 243, 236, .3), transparent),
+                radial-gradient(1.5px 1.5px at 10% 85%, rgba(212, 175, 106, .3), transparent),
+                radial-gradient(1px 1px at 60% 90%, rgba(246, 243, 236, .25), transparent),
+                radial-gradient(1.5px 1.5px at 90% 15%, rgba(212, 175, 106, .4), transparent);
+            background-size: 100% 100%;
+            opacity: .8;
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: inset 0 0 220px 40px rgba(0, 0, 0, .65);
+        }
+
+        .glass {
+            background: linear-gradient(155deg, rgba(246, 243, 236, .07), rgba(246, 243, 236, .02));
+            border: 1px solid rgba(212, 175, 106, .18);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .05);
+        }
+
+        .glass-gold-border {
+            border: 1px solid rgba(212, 175, 106, .35);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold) 50%, #b88c45);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .divider-flourish {
+            width: 90px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto;
+        }
+
+        @keyframes float-y {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        .float {
+            animation: float-y 6s ease-in-out infinite;
+        }
+
+        .float-slow {
+            animation: float-y 9s ease-in-out infinite;
+        }
+
+        .float-delay {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+        }
+
+        .reveal.is-visible {
+            animation: fade-in-up 1s cubic-bezier(.2, .7, .2, 1) forwards;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 25px 0 rgba(212, 175, 106, .25);
+            }
+
+            50% {
+                box-shadow: 0 0 45px 8px rgba(212, 175, 106, .45);
+            }
+        }
+
+        .glow-pulse {
+            animation: pulse-glow 3.2s ease-in-out infinite;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold) 60%, #b88c45);
+            color: #1a1305;
+            font-weight: 700;
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, filter .35s ease;
+            box-shadow: 0 10px 30px -8px rgba(212, 175, 106, .55);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.03);
+            filter: brightness(1.07);
+            box-shadow: 0 16px 38px -8px rgba(212, 175, 106, .7);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0) scale(.98);
+        }
+
+        .btn-gold:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .progress-track {
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 106, .15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--olive-dark), var(--olive), var(--gold));
+            border-radius: 999px;
+            box-shadow: 0 0 14px rgba(212, 175, 106, .5);
+            transition: width 1.4s cubic-bezier(.2, .8, .2, 1);
+            width: 0%;
+        }
+
+        .tree-glow {
+            filter: drop-shadow(0 0 35px rgba(138, 154, 91, .35));
+        }
+
+        .leaf-pulse {
+            animation: leaf-breathe 5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes leaf-breathe {
+
+            0%,
+            100% {
+                opacity: .85;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        #leaf-clusters {
+            transition: transform 1.2s cubic-bezier(.2, .8, .2, 1);
+            transform-origin: 180px 230px;
+        }
+
+        .tree-stage {
+            opacity: 0;
+            transition: opacity 1.1s ease;
+            transform-origin: 180px 393px;
+        }
+
+        .tree-stage.active {
+            opacity: 1;
+        }
+
+        @keyframes seed-glow {
+
+            0%,
+            100% {
+                opacity: .5;
+                r: 2.6;
+            }
+
+            50% {
+                opacity: 1;
+                r: 3.6;
+            }
+        }
+
+        #seed-spark {
+            animation: seed-glow 2.4s ease-in-out infinite;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translate(-50%, 30px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all .5s cubic-bezier(.2, .8, .2, 1);
+            z-index: 100;
+            max-width: 90vw;
+        }
+
+        #toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--midnight);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--gold), var(--olive));
+            border-radius: 10px;
+        }
+
+        .timeline-line {
+            background: linear-gradient(180deg, var(--gold), var(--olive));
+        }
+
+        .timeline-dot {
+            box-shadow: 0 0 0 4px rgba(212, 175, 106, .18), 0 0 14px rgba(212, 175, 106, .6);
+        }
+
+        .ach-card {
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease, border-color .4s ease, filter .4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ach-card.locked {
+            filter: grayscale(.85) brightness(.6);
+        }
+
+        .ach-card.unlocked:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 106, .55);
+            box-shadow: 0 18px 40px -12px rgba(212, 175, 106, .35);
+        }
+
+        .ach-lock-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 12px;
+            opacity: .8;
+        }
+
+        @keyframes unlock-flash {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 106, .7);
+            }
+
+            100% {
+                box-shadow: 0 0 0 22px rgba(212, 175, 106, 0);
+            }
+        }
+
+        .just-unlocked {
+            animation: unlock-flash 1s ease-out;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 16, .7);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .35s ease;
+        }
+
+        .modal-backdrop.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            transform: scale(.92) translateY(10px);
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .modal-backdrop.show .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        textarea.msg-input {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(212, 175, 106, .25);
+            color: var(--soft-white);
+            resize: vertical;
+        }
+
+        textarea.msg-input:focus {
+            outline: none;
+            border-color: rgba(212, 175, 106, .6);
+            box-shadow: 0 0 0 3px rgba(212, 175, 106, .15);
+        }
+
+        select.author-select {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(212, 175, 106, .25);
+            color: var(--soft-white);
+        }
+
+        select.author-select:focus {
+            outline: none;
+            border-color: rgba(212, 175, 106, .6);
+        }
+
+        .envelope-fx {
+            position: fixed;
+            z-index: 300;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            opacity: 0;
+        }
+
+        .msg-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .msg-card .corner-glow {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 106, .18), transparent 60%);
+        }
+
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--olive);
+            display: inline-block;
+            box-shadow: 0 0 8px rgba(138, 154, 91, .8);
+        }
+
+        .sync-dot.syncing {
+            background: var(--gold);
+            animation: seed-glow 1s ease-in-out infinite;
+        }
+
+        .sync-dot.error {
+            background: #c0564b;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+            }
+        }
+
+        .section-pad {
+            padding-top: clamp(60px, 9vw, 110px);
+            padding-bottom: clamp(60px, 9vw, 110px);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <div class="stars"></div>
+    <div class="vignette"></div>
+
+    <div
+        class="fixed top-[8%] right-[6%] w-40 h-40 rounded-full bg-[var(--olive)] opacity-10 blur-3xl float pointer-events-none">
+    </div>
+    <div
+        class="fixed bottom-[10%] left-[4%] w-56 h-56 rounded-full bg-[var(--gold)] opacity-10 blur-3xl float-slow float-delay pointer-events-none">
+    </div>
+
+    <!-- sync indicator -->
+    <div class="fixed top-4 left-4 z-50 glass rounded-full px-3 py-1.5 flex items-center gap-2 text-xs opacity-90">
+        <span id="sync-dot" class="sync-dot"></span>
+        <span id="sync-label">متصلين سويًا</span>
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <section class="relative min-h-screen flex items-center justify-center px-5 section-pad">
+        <div class="max-w-3xl w-full text-center reveal" id="hero-card">
+            <div class="text-5xl mb-6 float">🌳🤍</div>
+            <div class="glass glow-pulse rounded-[28px] p-8 md:p-14">
+                <i class="fa-solid fa-quote-right text-[var(--gold)] opacity-50 text-2xl mb-6"></i>
+                <p class="font-amiri text-xl sm:text-2xl md:text-[28px] leading-[2.1] text-[var(--soft-white)]">
+                    سأحفظ العهدَ إن طالَ البعادُ بنا،<br>
+                    وأكتمُ الشوقَ في قلبي وأُخفيه،<br>
+                    لأنَّ روحَكِ في جنبي ساكنةٌ،<br>
+                    فليحفظِ اللهُ قلبي والذي فيه.
+                </p>
+                <div class="divider-flourish mt-8"></div>
+            </div>
+            <button onclick="document.getElementById('tree-section').scrollIntoView({behavior:'smooth'})"
+                class="mt-10 inline-flex items-center gap-2 text-[var(--gold)] opacity-80 hover:opacity-100 transition">
+                <span>انزل إلى الشجرة</span>
+                <i class="fa-solid fa-chevron-down animate-bounce"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ TREE SECTION ============ -->
+    <section id="tree-section" class="relative section-pad px-5">
+        <div class="max-w-5xl mx-auto">
+
+            <div class="text-center reveal mb-10">
+                <span class="text-[var(--gold)] text-xs tracking-[4px] uppercase">شجرتنا</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">شجرة الصبر تنمو معنا</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="flex justify-center reveal">
+                    <div class="relative">
+                        <svg id="tree-svg" viewBox="0 0 360 420" class="w-full max-w-sm tree-glow"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="leafGrad" cx="45%" cy="35%" r="70%">
+                                    <stop offset="0%" stop-color="#a9bd72" />
+                                    <stop offset="55%" stop-color="#8a9a5b" />
+                                    <stop offset="100%" stop-color="#54622f" />
+                                </radialGradient>
+                                <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#3a2e22" />
+                                    <stop offset="50%" stop-color="#5a4632" />
+                                    <stop offset="100%" stop-color="#2c2318" />
+                                </linearGradient>
+                                <radialGradient id="groundGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#d4af6a" stop-opacity=".25" />
+                                    <stop offset="100%" stop-color="#d4af6a" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+
+                            <ellipse cx="180" cy="390" rx="140" ry="18" fill="url(#groundGlow)" />
+                            <ellipse cx="180" cy="397" rx="58" ry="10" fill="#000" opacity=".25" />
+
+                            <!-- ===== STAGE 0: seed in soil ===== -->
+                            <g id="stage-seed" class="tree-stage">
+                                <ellipse cx="180" cy="393" rx="13" ry="9" fill="url(#trunkGrad)" />
+                                <circle id="seed-spark" cx="180" cy="376" r="2.6" fill="var(--gold-bright)"
+                                    opacity=".7" />
+                            </g>
+
+                            <!-- ===== STAGE 1: sprout ===== -->
+                            <g id="stage-sprout" class="tree-stage">
+                                <path d="M180 393 C178 372 180 355 180 340" stroke="url(#trunkGrad)" stroke-width="4"
+                                    fill="none" stroke-linecap="round" />
+                                <ellipse cx="166" cy="340" rx="15" ry="9" fill="url(#leafGrad)"
+                                    transform="rotate(-25 166 340)" />
+                                <ellipse cx="195" cy="345" rx="15" ry="9" fill="url(#leafGrad)"
+                                    transform="rotate(25 195 345)" />
+                            </g>
+
+                            <!-- ===== STAGE 2: sapling ===== -->
+                            <g id="stage-sapling" class="tree-stage">
+                                <path d="M177 393 C176 360 178 320 180 295" stroke="url(#trunkGrad)" stroke-width="6"
+                                    fill="none" stroke-linecap="round" />
+                                <circle class="leaf-pulse" cx="180" cy="280" r="26" fill="url(#leafGrad)" />
+                                <circle class="leaf-pulse" cx="155" cy="305" r="18" fill="url(#leafGrad)"
+                                    style="animation-delay:.3s" />
+                                <circle class="leaf-pulse" cx="208" cy="308" r="18" fill="url(#leafGrad)"
+                                    style="animation-delay:.6s" />
+                            </g>
+
+                            <!-- ===== STAGE 3: young tree ===== -->
+                            <g id="stage-young" class="tree-stage">
+                                <path d="M174 393 C172 350 175 300 178 255" stroke="url(#trunkGrad)" stroke-width="8"
+                                    fill="none" stroke-linecap="round" />
+                                <path d="M180 290 C160 278 142 272 125 255" stroke="#4a3a28" stroke-width="4"
+                                    fill="none" stroke-linecap="round" />
+                                <path d="M183 285 C202 272 218 268 235 255" stroke="#4a3a28" stroke-width="4"
+                                    fill="none" stroke-linecap="round" />
+                                <circle class="leaf-pulse" cx="180" cy="225" r="44" fill="url(#leafGrad)" />
+                                <circle class="leaf-pulse" cx="128" cy="248" r="28" fill="url(#leafGrad)"
+                                    style="animation-delay:.3s" />
+                                <circle class="leaf-pulse" cx="232" cy="248" r="26" fill="url(#leafGrad)"
+                                    style="animation-delay:.6s" />
+                                <circle class="leaf-pulse" cx="180" cy="185" r="24" fill="url(#leafGrad)"
+                                    style="animation-delay:.9s" />
+                            </g>
+
+                            <!-- ===== STAGE 4: maturing tree ===== -->
+                            <g id="stage-maturing" class="tree-stage">
+                                <path
+                                    d="M172 410 C170 350 172 300 178 250 C182 225 182 205 180 185 L192 185 C190 210 191 225 195 250 C200 295 198 350 197 410 Z"
+                                    fill="url(#trunkGrad)" />
+                                <path d="M183 255 C155 238 130 230 108 205" stroke="#4a3a28" stroke-width="5"
+                                    fill="none" stroke-linecap="round" />
+                                <path d="M186 240 C212 225 235 218 252 198" stroke="#4a3a28" stroke-width="5"
+                                    fill="none" stroke-linecap="round" />
+                                <path d="M180 280 C160 274 140 280 122 268" stroke="#4a3a28" stroke-width="4"
+                                    fill="none" stroke-linecap="round" />
+                                <circle class="leaf-pulse" cx="180" cy="155" r="60" fill="url(#leafGrad)" />
+                                <circle class="leaf-pulse" cx="108" cy="195" r="38" fill="url(#leafGrad)"
+                                    style="animation-delay:.3s" />
+                                <circle class="leaf-pulse" cx="252" cy="185" r="36" fill="url(#leafGrad)"
+                                    style="animation-delay:.6s" />
+                                <circle class="leaf-pulse" cx="125" cy="260" r="26" fill="url(#leafGrad)"
+                                    style="animation-delay:.9s" />
+                                <circle class="leaf-pulse" cx="180" cy="105" r="32" fill="url(#leafGrad)"
+                                    style="animation-delay:1.2s" />
+                            </g>
+
+                            <!-- ===== STAGE 5: full grown tree ===== -->
+                            <g id="stage-full" class="tree-stage">
+                                <path
+                                    d="M170 410 C168 340 168 300 175 250 C180 220 182 200 178 170 L195 170 C190 205 192 225 198 255 C204 305 202 350 200 410 Z"
+                                    fill="url(#trunkGrad)" />
+
+                                <path d="M185 240 C150 220 120 210 95 175" stroke="#4a3a28" stroke-width="6" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M188 220 C220 200 250 190 270 160" stroke="#4a3a28" stroke-width="6"
+                                    fill="none" stroke-linecap="round" />
+                                <path d="M183 270 C155 260 130 270 110 250" stroke="#4a3a28" stroke-width="5"
+                                    fill="none" stroke-linecap="round" />
+                                <path d="M192 270 C220 265 245 280 260 265" stroke="#4a3a28" stroke-width="5"
+                                    fill="none" stroke-linecap="round" />
+
+                                <g id="leaf-clusters">
+                                    <circle class="leaf-pulse" cx="180" cy="130" r="78" fill="url(#leafGrad)" />
+                                    <circle class="leaf-pulse" cx="95" cy="165" r="52" fill="url(#leafGrad)"
+                                        style="animation-delay:.4s" />
+                                    <circle class="leaf-pulse" cx="270" cy="150" r="48" fill="url(#leafGrad)"
+                                        style="animation-delay:.8s" />
+                                    <circle class="leaf-pulse" cx="110" cy="240" r="38" fill="url(#leafGrad)"
+                                        style="animation-delay:1.2s" />
+                                    <circle class="leaf-pulse" cx="255" cy="250" r="36" fill="url(#leafGrad)"
+                                        style="animation-delay:1.6s" />
+                                    <circle class="leaf-pulse" cx="180" cy="80" r="42" fill="url(#leafGrad)"
+                                        style="animation-delay:2s" />
+                                    <circle class="leaf-pulse" cx="60" cy="200" r="0" fill="url(#leafGrad)"
+                                        id="leaf-extra-1" style="animation-delay:.6s" />
+                                    <circle class="leaf-pulse" cx="305" cy="195" r="0" fill="url(#leafGrad)"
+                                        id="leaf-extra-2" style="animation-delay:1s" />
+                                </g>
+
+                                <g id="gold-dots" fill="var(--gold-bright)"></g>
+                            </g>
+
+                            <g id="particles"></g>
+                        </svg>
+
+                        <div class="absolute -top-2 -right-2 glass glass-gold-border rounded-2xl px-4 py-2 text-center">
+                            <div class="text-[10px] text-[var(--gold)] tracking-wider">المستوى</div>
+                            <div id="level-num" class="text-2xl font-extrabold gold-text">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 reveal">
+                    <div class="glass rounded-2xl p-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3"><span class="text-2xl">❤️</span><span
+                                class="text-sm opacity-80">إجمالي الأدعية</span></div>
+                        <span id="stat-duas" class="text-2xl font-extrabold gold-text">0</span>
+                    </div>
+                    <div class="glass rounded-2xl p-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3"><span class="text-2xl">📅</span><span
+                                class="text-sm opacity-80">الأيام المنقضية</span></div>
+                        <span id="stat-elapsed" class="text-2xl font-extrabold gold-text">0 يوم</span>
+                    </div>
+                    <div class="glass rounded-2xl p-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3"><span class="text-2xl">🎯</span><span
+                                class="text-sm opacity-80">الأيام المتبقية</span></div>
+                        <span id="stat-remaining" class="text-2xl font-extrabold gold-text">0 يوم</span>
+                    </div>
+                    <div class="glass rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm opacity-80">نسبة الإنجاز</span>
+                            <span id="stat-percent" class="text-sm font-bold text-[var(--gold)]">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="progress-bar" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16 reveal">
+                <p class="font-amiri text-2xl md:text-3xl gold-text">"رغمَ كرهي للانتظار، أنتظركَ دائمًا."</p>
+            </div>
+
+            <div class="flex flex-col items-center mt-12 reveal gap-4">
+                <div class="flex items-center gap-2 text-xs opacity-70">
+                    <span>أنا:</span>
+                    <select id="author-select" class="author-select rounded-full px-4 py-2 text-xs">
+                        <option value="A"> Sarsorty 💗</option>
+                        <option value="B"> Fato7 💗</option>
+                    </select>
+                </div>
+                <button id="dua-btn" class="btn-gold rounded-full px-10 py-5 text-lg flex items-center gap-3">
+                    <span class="text-2xl">🤲</span>
+                    <span>دعيت لك اليوم</span>
+                </button>
+                <div id="last-dua-by" class="text-xs opacity-60"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DELAYED MESSAGES ============ -->
+    <section class="relative section-pad px-5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center reveal mb-10">
+                <span class="text-[var(--gold)] text-xs tracking-[4px] uppercase">للمستقبل</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">📨 رسائل للمستقبل</h2>
+                <p class="text-sm opacity-60 mt-3">كل رسالة تكتبيها هتتقفل في صندوقها، ومش هتتفتح إلا يوم <span
+                        class="text-[var(--gold)] font-bold">4 أغسطس 2028</span></p>
+                <p class="text-xs opacity-40 mt-1">الصندوق مشترك بينكم الاتنين — أي رسالة تتكتب هنا تظهر عند الطرفين</p>
+                <div class="divider-flourish mt-4"></div>
+            </div>
+
+            <!-- composer -->
+            <div class="glass rounded-3xl p-6 md:p-8 reveal mb-12 max-w-2xl mx-auto" id="composer">
+                <label class="text-sm opacity-80 mb-3 block">اكتبي رسالتك هنا...</label>
+                <textarea id="msg-textarea" class="msg-input w-full rounded-xl p-4 text-sm leading-relaxed font-amiri"
+                    rows="4" placeholder="اكتبيلي حاجة هتفرحني يوم ما نقرأها مع بعض..."></textarea>
+                <div class="flex justify-end mt-4">
+                    <button id="seal-btn" class="btn-gold rounded-full px-7 py-3 text-sm flex items-center gap-2">
+                        <span>✉️</span><span>اختمي الرسالة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- the box -->
+            <div class="flex justify-center reveal">
+                <button id="msg-box"
+                    class="relative glass glass-gold-border rounded-3xl px-10 py-10 flex flex-col items-center gap-3 hover:-translate-y-1 transition-transform duration-300 float-slow">
+                    <span id="box-icon" class="text-6xl">📦</span>
+                    <span id="box-count-badge"
+                        class="absolute -top-3 -left-3 bg-[var(--gold)] text-[#1a1305] text-xs font-extrabold rounded-full w-8 h-8 flex items-center justify-center shadow-lg">0</span>
+                    <span class="font-bold">صندوق رسائلنا</span>
+                    <span id="box-sub" class="text-xs opacity-60">لسه فاضي... اكتبي أول رسالة ليك ✍️</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="relative section-pad px-5">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center reveal mb-14">
+                <span class="text-[var(--gold)] text-xs tracking-[4px] uppercase">المسار</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">رحلتنا</h2>
+                <div class="divider-flourish mt-4"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5 mb-14 reveal">
+                <div class="glass rounded-2xl p-6 text-center">
+                    <i class="fa-solid fa-flag text-[var(--olive)] text-xl mb-2"></i>
+                    <div class="text-xs opacity-70 mb-1">تاريخ البداية</div>
+                    <div id="start-date" class="font-bold"></div>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center">
+                    <i class="fa-solid fa-flag-checkered text-[var(--gold)] text-xl mb-2"></i>
+                    <div class="text-xs opacity-70 mb-1">تاريخ الهدف</div>
+                    <div id="goal-date" class="font-bold"></div>
+                </div>
+            </div>
+
+            <div class="relative reveal">
+                <div
+                    class="absolute right-1/2 translate-x-1/2 top-0 bottom-0 w-[3px] timeline-line rounded-full opacity-70 hidden sm:block">
+                </div>
+                <div class="space-y-10">
+                    <div class="sm:flex sm:items-center sm:justify-end sm:text-left sm:flex-row-reverse relative">
+                        <div class="sm:w-1/2 sm:pl-10">
+                            <div class="glass rounded-2xl p-5 inline-block">
+                                <div class="text-xs text-[var(--olive)] mb-1">البداية</div>
+                                <div class="font-bold">انطلقت الرحلة بدعاء صادق</div>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden sm:block absolute right-1/2 translate-x-1/2 w-4 h-4 rounded-full bg-[var(--olive)] timeline-dot">
+                        </div>
+                    </div>
+                    <div class="sm:flex sm:items-center relative">
+                        <div class="sm:w-1/2 sm:pr-10 sm:mr-auto">
+                            <div class="glass rounded-2xl p-5 inline-block">
+                                <div class="text-xs text-[var(--gold)] mb-1">اليوم</div>
+                                <div id="timeline-today" class="font-bold">أول خطوة في الطريق</div>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden sm:block absolute right-1/2 translate-x-1/2 w-4 h-4 rounded-full bg-[var(--gold)] timeline-dot">
+                        </div>
+                    </div>
+                    <div class="sm:flex sm:items-center sm:justify-end sm:text-left sm:flex-row-reverse relative">
+                        <div class="sm:w-1/2 sm:pl-10">
+                            <div class="glass rounded-2xl p-5 inline-block">
+                                <div class="text-xs text-[var(--olive)] mb-1">الهدف</div>
+                                <div class="font-bold">اللقاء بإذن الله</div>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden sm:block absolute right-1/2 translate-x-1/2 w-4 h-4 rounded-full bg-[var(--olive)] timeline-dot">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="relative section-pad px-5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center reveal mb-12">
+                <span class="text-[var(--gold)] text-xs tracking-[4px] uppercase">محطات</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">الإنجازات</h2>
+                <p class="text-sm opacity-60 mt-3">كل إنجاز بيتفك لوحده أول ما توصلي للعدد بتاعه</p>
+                <div class="divider-flourish mt-4"></div>
+            </div>
+
+            <div id="ach-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal"></div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="relative section-pad px-5 text-center">
+        <div class="max-w-xl mx-auto reveal">
+            <div class="text-4xl mb-5">🌳🤍</div>
+            <p class="font-amiri text-lg leading-loose opacity-90">
+                كل ورقةٍ تنبت في هذه الشجرة، هي دعوةٌ صادقة وصبرٌ جميل حتى يجمعنا الله على خير.
+            </p>
+            <div class="divider-flourish mt-8 mb-4"></div>
+            <p class="text-xs opacity-40">صُنعت بصبرٍ وحب 🤍</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="glass glass-gold-border rounded-2xl px-6 py-4 flex items-center gap-3"></div>
+
+    <div id="modal" class="modal-backdrop">
+        <div class="modal-box glass glass-gold-border rounded-3xl p-8 max-w-sm w-[90%] text-center">
+            <div id="modal-icon" class="text-4xl mb-4">🔒</div>
+            <p id="modal-text" class="font-amiri text-xl leading-relaxed mb-6"></p>
+            <button onclick="closeModal()" class="btn-gold rounded-full px-8 py-3 text-sm">حسنًا</button>
+        </div>
+    </div>
+
+    <div id="box-modal" class="modal-backdrop">
+        <div class="modal-box glass glass-gold-border rounded-3xl p-7 max-w-lg w-[92%] max-h-[80vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4 shrink-0">
+                <h3 class="font-bold text-lg flex items-center gap-2"><span>📦</span><span>رسائلنا</span></h3>
+                <button onclick="closeBoxModal()"
+                    class="text-[var(--gold)] opacity-70 hover:opacity-100 text-xl leading-none">&times;</button>
+            </div>
+            <div id="box-list" class="space-y-4 overflow-y-auto pl-1"></div>
+            <button onclick="closeBoxModal()"
+                class="btn-gold rounded-full px-8 py-3 text-sm mt-5 self-center shrink-0">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        /* =====================================================================
+           SHARED PERSISTENCE LAYER
+           كل البيانات دلوقتي متخزنة على السيرفر بمفاتيح "shared: true"،
+           يعني أي شخص يفتح هذا الآرتفاكت (إنتِ أو هو) بيشوف نفس البيانات بالضبط.
+           ===================================================================== */
+        const KEY_COUNTERS = 'tree:counters';   // { duaCount, startDate, totalJourneyDays, unlocked: [] }
+        const KEY_MESSAGES = 'tree:messages';   // { list: [{id, written, content, author}] }
+
+        const DEFAULT_START = new Date();
+        const UNLOCK_DATE = new Date('2028-08-04T00:00:00');
+
+        const state = {
+            duaCount: 0,
+            startDate: DEFAULT_START,
+            totalJourneyDays: 777,
+            messages: [],
+            unlocked: [],
+            lastDuaBy: null,
+        };
+
+        let unlockedSet = new Set();
+        let firstAchievementRender = true;
+        let isSyncing = false;
+
+        function setSyncStatus(mode) {
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-label');
+            dot.classList.remove('syncing', 'error');
+            if (mode === 'syncing') {
+                dot.classList.add('syncing');
+                label.textContent = 'بنحفظ...';
+            } else if (mode === 'error') {
+                dot.classList.add('error');
+                label.textContent = 'تعذر الاتصال';
+            } else {
+                label.textContent = 'متصلين سويًا';
+            }
+        }
+
+        /* ---------- load from shared storage ---------- */
+        async function loadState() {
+            try {
+                const countersRes = await window.storage.get(KEY_COUNTERS, true);
+                if (countersRes && countersRes.value) {
+                    const data = JSON.parse(countersRes.value);
+                    state.duaCount = data.duaCount || 0;
+                    state.startDate = data.startDate ? new Date(data.startDate) : DEFAULT_START;
+                    state.totalJourneyDays = data.totalJourneyDays || 777;
+                    state.unlocked = Array.isArray(data.unlocked) ? data.unlocked : [];
+                    state.lastDuaBy = data.lastDuaBy || null;
+                    unlockedSet = new Set(state.unlocked);
+                }
+            } catch (e) {
+                // مفتاح غير موجود لسه، يبقى ده أول استخدام للموقع
+                console.log('لا توجد بيانات عدادات محفوظة بعد:', e);
+            }
+
+            try {
+                const msgsRes = await window.storage.get(KEY_MESSAGES, true);
+                if (msgsRes && msgsRes.value) {
+                    const data = JSON.parse(msgsRes.value);
+                    state.messages = Array.isArray(data.list)
+                        ? data.list.map(m => ({ ...m, written: new Date(m.written) }))
+                        : [];
+                }
+            } catch (e) {
+                console.log('لا توجد رسائل محفوظة بعد:', e);
+            }
+        }
+
+        /* ---------- save counters (dua count, dates, achievements) ---------- */
+        async function persistCounters() {
+            setSyncStatus('syncing');
+            try {
+                const payload = {
+                    duaCount: state.duaCount,
+                    startDate: state.startDate.toISOString(),
+                    totalJourneyDays: state.totalJourneyDays,
+                    unlocked: [...unlockedSet],
+                    lastDuaBy: state.lastDuaBy,
+                };
+                const result = await window.storage.set(KEY_COUNTERS, JSON.stringify(payload), true);
+                if (!result) throw new Error('فشل حفظ العدادات');
+                setSyncStatus('ok');
+            } catch (e) {
+                console.error('تعذر حفظ العدادات:', e);
+                setSyncStatus('error');
+            }
+        }
+
+        /* ---------- save messages box ---------- */
+        async function persistMessages() {
+            setSyncStatus('syncing');
+            try {
+                const payload = {
+                    list: state.messages.map(m => ({
+                        id: m.id,
+                        written: m.written.toISOString(),
+                        content: m.content,
+                        author: m.author || null,
+                    })),
+                };
+                const result = await window.storage.set(KEY_MESSAGES, JSON.stringify(payload), true);
+                if (!result) throw new Error('فشل حفظ الرسائل');
+                setSyncStatus('ok');
+            } catch (e) {
+                console.error('تعذر حفظ الرسائل:', e);
+                setSyncStatus('error');
+            }
+        }
+
+        /* ---------- light polling so both sides see fresh updates ---------- */
+        async function refreshFromServer() {
+            if (isSyncing) return;
+            isSyncing = true;
+            try {
+                const countersRes = await window.storage.get(KEY_COUNTERS, true);
+                if (countersRes && countersRes.value) {
+                    const data = JSON.parse(countersRes.value);
+                    const changed = data.duaCount !== state.duaCount;
+                    state.duaCount = data.duaCount || 0;
+                    state.startDate = data.startDate ? new Date(data.startDate) : state.startDate;
+                    state.totalJourneyDays = data.totalJourneyDays || state.totalJourneyDays;
+                    state.unlocked = Array.isArray(data.unlocked) ? data.unlocked : state.unlocked;
+                    state.lastDuaBy = data.lastDuaBy || state.lastDuaBy;
+                    unlockedSet = new Set(state.unlocked);
+                    if (changed) renderStats();
+                }
+            } catch (e) { /* لا يوجد مفتاح بعد، طبيعي */ }
+
+            try {
+                const msgsRes = await window.storage.get(KEY_MESSAGES, true);
+                if (msgsRes && msgsRes.value) {
+                    const data = JSON.parse(msgsRes.value);
+                    const newList = Array.isArray(data.list)
+                        ? data.list.map(m => ({ ...m, written: new Date(m.written) }))
+                        : [];
+                    if (newList.length !== state.messages.length) {
+                        state.messages = newList;
+                        renderMessages();
+                    }
+                }
+            } catch (e) { /* لا يوجد مفتاح بعد، طبيعي */ }
+
+            isSyncing = false;
+        }
+
+        function getGoalDate() {
+            const d = new Date(state.startDate);
+            d.setDate(d.getDate() + state.totalJourneyDays);
+            return d;
+        }
+        function diffDays(a, b) { return Math.round((b - a) / (1000 * 60 * 60 * 24)); }
+
+        const arabicMonths = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        function formatDateAr(d) { return `${d.getDate()} ${arabicMonths[d.getMonth()]} ${d.getFullYear()}`; }
+        function getLevel(duas) { return Math.max(1, Math.floor(duas / 100) + 1); }
+        function authorLabel(code) {
+            if (code === 'A') return 'الطرف الأول 🤍';
+            if (code === 'B') return 'الطرف الثاني 🌳';
+            return '';
+        }
+
+        /* ===================== ACHIEVEMENTS ===================== */
+        const achievements = [
+            { id: 'first', icon: '🏆', title: 'أول دعاء', sub: 'بداية كل شيء جميل', check: () => state.duaCount >= 1 },
+            { id: 'hundred', icon: '🏆', title: 'أول 100 دعاء', sub: 'قلبٌ لا يتعب من الدعاء', check: () => state.duaCount >= 100 },
+            { id: 'month', icon: '🏆', title: 'مرور شهر', sub: 'شهرٌ من الصبر الجميل', check: () => diffDays(state.startDate, new Date()) >= 30 },
+            { id: 'growth', icon: '🏆', title: 'نمو الشجرة', sub: 'وصلتِ للشجرة الكاملة', check: () => getStage(state.duaCount) >= 5 },
+        ];
+
+        function renderAchievements() {
+            const grid = document.getElementById('ach-grid');
+            grid.innerHTML = '';
+            let needsSave = false;
+            achievements.forEach(a => {
+                const isUnlocked = a.check();
+                const justUnlocked = isUnlocked && !unlockedSet.has(a.id);
+                if (isUnlocked && !unlockedSet.has(a.id)) {
+                    unlockedSet.add(a.id);
+                    needsSave = true;
+                }
+
+                const card = document.createElement('div');
+                card.className = `ach-card glass rounded-2xl p-6 text-center ${isUnlocked ? 'unlocked' : 'locked'} ${justUnlocked && !firstAchievementRender ? 'just-unlocked' : ''}`;
+                card.innerHTML = `
+      ${!isUnlocked ? '<div class="ach-lock-badge"><i class="fa-solid fa-lock"></i></div>' : ''}
+      <div class="text-3xl mb-3">${isUnlocked ? a.icon : '🔒'}</div>
+      <div class="font-bold mb-1">${a.title}</div>
+      <div class="text-xs opacity-60">${isUnlocked ? a.sub : 'لسه مقفول'}</div>
+    `;
+                grid.appendChild(card);
+
+                if (justUnlocked && !firstAchievementRender) {
+                    setTimeout(() => showToast(`🏆 إنجاز جديد: ${a.title}`), 350);
+                }
+            });
+            firstAchievementRender = false;
+            if (needsSave) persistCounters();
+        }
+
+        /* ===================== RENDER STATS ===================== */
+        function renderStats() {
+            const today = new Date();
+            const goal = getGoalDate();
+            let elapsed = Math.max(0, diffDays(state.startDate, today));
+            let remaining = Math.max(0, diffDays(today, goal));
+            const percent = Math.min(100, Math.round((elapsed / state.totalJourneyDays) * 100));
+            const level = getLevel(state.duaCount);
+
+            document.getElementById('stat-duas').textContent = state.duaCount;
+            document.getElementById('stat-elapsed').textContent = elapsed + ' يوم';
+            document.getElementById('stat-remaining').textContent = remaining + ' يوم';
+            document.getElementById('stat-percent').textContent = percent + '%';
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('level-num').textContent = level;
+            document.getElementById('start-date').textContent = formatDateAr(state.startDate);
+            document.getElementById('goal-date').textContent = formatDateAr(goal);
+
+            const lastDuaEl = document.getElementById('last-dua-by');
+            lastDuaEl.textContent = state.lastDuaBy ? `آخر دعاء من: ${authorLabel(state.lastDuaBy)}` : '';
+
+            renderTreeLevel(level);
+            renderAchievements();
+        }
+
+        /* ===================== TREE GROWTH STAGES ===================== */
+        const STAGE_IDS = ['stage-seed', 'stage-sprout', 'stage-sapling', 'stage-young', 'stage-maturing', 'stage-full'];
+        let currentStage = -1;
+
+        function getStage(duaCount) {
+            if (duaCount < 5) return 0;    // بذرة
+            if (duaCount < 30) return 1;   // برعم
+            if (duaCount < 100) return 2;  // شتلة
+            if (duaCount < 250) return 3;  // شجرة صغيرة
+            if (duaCount < 450) return 4;  // شجرة ناضجة
+            return 5;                     // شجرة كاملة
+        }
+
+        function renderTreeLevel(level) {
+            const stage = getStage(state.duaCount);
+
+            if (stage !== currentStage) {
+                STAGE_IDS.forEach((id, i) => {
+                    document.getElementById(id).classList.toggle('active', i === stage);
+                });
+                if (currentStage !== -1) { // لا تشغلي نبضة النمو عند أول تحميل للصفحة
+                    growthPulse();
+                }
+                currentStage = stage;
+            }
+
+            // التفاصيل الإضافية (الأوراق الذهبية وتوسع الأوراق) تظهر فقط للشجرة الكاملة
+            const e1 = document.getElementById('leaf-extra-1');
+            const e2 = document.getElementById('leaf-extra-2');
+            e1.setAttribute('r', level >= 6 ? 30 : 0);
+            e2.setAttribute('r', level >= 8 ? 28 : 0);
+
+            const scale = Math.min(1.05, 0.85 + (level - 1) * 0.04);
+            document.getElementById('leaf-clusters').style.transform = `scale(${scale})`;
+
+            const dotsGroup = document.getElementById('gold-dots');
+            dotsGroup.innerHTML = '';
+            if (stage === 5) {
+                const count = Math.min(level * 3, 30);
+                const positions = [
+                    [150, 110], [200, 100], [170, 150], [100, 160], [260, 140], [120, 230],
+                    [240, 240], [180, 70], [210, 190], [140, 190], [280, 180], [80, 190],
+                    [195, 230], [155, 90], [225, 120], [110, 200], [250, 200], [165, 200],
+                    [185, 180], [130, 150], [270, 170], [160, 120], [205, 150], [95, 200],
+                    [220, 180], [175, 120], [145, 170], [235, 150], [105, 170], [190, 140]
+                ];
+                for (let i = 0; i < count; i++) {
+                    const p = positions[i % positions.length];
+                    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    c.setAttribute('cx', p[0] + (Math.random() * 10 - 5));
+                    c.setAttribute('cy', p[1] + (Math.random() * 10 - 5));
+                    c.setAttribute('r', 2.2);
+                    c.setAttribute('opacity', .75);
+                    dotsGroup.appendChild(c);
+                }
+            }
+        }
+
+        function growthPulse() {
+            gsap.fromTo('#tree-svg', { scale: 1 }, { scale: 1.08, duration: .4, yoyo: true, repeat: 1, ease: 'back.out(2)', transformOrigin: '50% 100%' });
+            gsap.fromTo('#tree-svg', { filter: 'drop-shadow(0 0 35px rgba(138,154,91,.35))' },
+                { filter: 'drop-shadow(0 0 60px rgba(212,175,106,.75))', duration: .6, yoyo: true, repeat: 1 });
+        }
+
+        /* ===================== DUA BUTTON ===================== */
+        document.getElementById('dua-btn').addEventListener('click', async () => {
+            const author = document.getElementById('author-select').value;
+            state.duaCount++;
+            state.lastDuaBy = author;
+            renderStats();
+            animateTreePulse();
+            spawnParticles();
+            showToast(`دعا ${authorLabel(author)} اليوم 🤍`);
+            await persistCounters();
+        });
+
+        function animateTreePulse() {
+            const activeStage = document.querySelector('.tree-stage.active');
+            if (activeStage) {
+                gsap.fromTo(activeStage, { scale: 1 }, { scale: 1.05, duration: .35, yoyo: true, repeat: 1, ease: 'power2.out' });
+            }
+            gsap.fromTo('#tree-svg', { filter: 'drop-shadow(0 0 35px rgba(138,154,91,.35))' },
+                { filter: 'drop-shadow(0 0 55px rgba(212,175,106,.65))', duration: .4, yoyo: true, repeat: 1 });
+        }
+
+        function spawnParticles() {
+            const group = document.getElementById('particles');
+            for (let i = 0; i < 6; i++) {
+                const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                const startX = 150 + Math.random() * 60;
+                c.setAttribute('cx', startX);
+                c.setAttribute('cy', 380);
+                c.setAttribute('r', 2.5);
+                c.setAttribute('fill', '#f0cf8f');
+                c.style.opacity = 0;
+                group.appendChild(c);
+                gsap.to(c, {
+                    attr: { cy: 60 - Math.random() * 40, cx: startX + (Math.random() * 80 - 40) },
+                    opacity: 1, duration: 1.8 + Math.random(), delay: i * 0.1, ease: 'power1.out',
+                    onComplete: () => { gsap.to(c, { opacity: 0, duration: .4, onComplete: () => c.remove() }); }
+                });
+            }
+        }
+
+        let toastTimer;
+        function showToast(text) {
+            const t = document.getElementById('toast');
+            t.innerHTML = `<span class="text-xl">🤍</span><span class="text-sm font-semibold">${text}</span>`;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+        }
+
+        /* ===================== WRITE & SEAL MESSAGES ===================== */
+        const boxBtn = document.getElementById('msg-box');
+        const boxIcon = document.getElementById('box-icon');
+        const boxBadge = document.getElementById('box-count-badge');
+        const boxSub = document.getElementById('box-sub');
+
+        function isUnlocked() { return new Date() >= UNLOCK_DATE; }
+
+        function renderMessages() {
+            const count = state.messages.length;
+            boxBadge.textContent = count;
+            boxIcon.textContent = count === 0 ? '📦' : (isUnlocked() ? '🗃️' : '📫');
+            if (count === 0) {
+                boxSub.textContent = 'لسه فاضي... اكتبي أول رسالة ليك ✍️';
+            } else if (isUnlocked()) {
+                boxSub.textContent = `${count} رسالة جاهزة للقراءة الآن`;
+            } else {
+                boxSub.textContent = `${count} رسالة محفوظة، هتتفتح يوم 4 أغسطس 2028`;
+            }
+        }
+
+        boxBtn.addEventListener('click', () => {
+            if (state.messages.length === 0) {
+                openModal('📦', 'الصندوق لسه فاضي، اكتبي أول رسالة وابعتيها له.');
+                return;
+            }
+            openBoxModal();
+        });
+
+        function openBoxModal() {
+            const list = document.getElementById('box-list');
+            list.innerHTML = '';
+            const unlocked = isUnlocked();
+
+            [...state.messages].sort((a, b) => b.written - a.written).forEach(m => {
+                const item = document.createElement('div');
+                item.className = 'glass rounded-2xl p-4 text-right';
+                const authorTag = m.author ? `<span class="text-[10px] opacity-50 ml-2">${authorLabel(m.author)}</span>` : '';
+                item.innerHTML = `
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs text-[var(--olive)]">${formatDateAr(m.written)} ${authorTag}</span>
+        <span class="text-lg">${unlocked ? '💌' : '🔒'}</span>
+      </div>
+      <p class="font-amiri text-sm leading-relaxed ${unlocked ? '' : 'opacity-50'}">
+        ${unlocked ? m.content : 'هذه الرسالة ما زالت تنتظر موعدها — 4 أغسطس 2028.'}
+      </p>
+    `;
+                list.appendChild(item);
+            });
+            document.getElementById('box-modal').classList.add('show');
+        }
+        function closeBoxModal() { document.getElementById('box-modal').classList.remove('show'); }
+        document.getElementById('box-modal').addEventListener('click', (e) => { if (e.target.id === 'box-modal') closeBoxModal(); });
+
+        const sealBtn = document.getElementById('seal-btn');
+        const textarea = document.getElementById('msg-textarea');
+
+        sealBtn.addEventListener('click', async () => {
+            const text = textarea.value.trim();
+            if (!text) {
+                textarea.focus();
+                gsap.fromTo(textarea, { x: -6 }, { x: 6, duration: .06, repeat: 5, yoyo: true, clearProps: 'x' });
+                return;
+            }
+            const author = document.getElementById('author-select').value;
+            playSealAnimation(async () => {
+                state.messages.push({ id: Date.now(), written: new Date(), content: text, author });
+                textarea.value = '';
+                renderMessages();
+                bounceBox();
+                showToast('تم ختم رسالتك ووضعها في الصندوق المشترك 💌');
+                await persistMessages();
+            });
+        });
+
+        function bounceBox() {
+            gsap.fromTo(boxBtn, { scale: 1 }, { scale: 1.12, duration: .25, yoyo: true, repeat: 1, ease: 'power2.out' });
+            gsap.fromTo(boxBtn, { boxShadow: '0 0 0 0 rgba(212,175,106,.6)' },
+                { boxShadow: '0 0 0 26px rgba(212,175,106,0)', duration: .9, ease: 'power1.out' });
+        }
+
+        function playSealAnimation(onDone) {
+            const rect = sealBtn.getBoundingClientRect();
+            const boxRect = boxBtn.getBoundingClientRect();
+
+            const fx = document.createElement('div');
+            fx.className = 'envelope-fx';
+            fx.textContent = '✉️';
+            fx.style.left = (rect.left + rect.width / 2 - 17) + 'px';
+            fx.style.top = (rect.top - 10) + 'px';
+            document.body.appendChild(fx);
+
+            gsap.timeline({
+                onComplete: () => { fx.remove(); onDone(); }
+            })
+                .to(fx, { opacity: 1, scale: 1.3, duration: .25, ease: 'power2.out' })
+                .to(fx, { rotate: 8, duration: .15, yoyo: true, repeat: 3, ease: 'sine.inOut' })
+                .to(fx, {
+                    top: boxRect.top + boxRect.height / 2 - 17,
+                    left: boxRect.left + boxRect.width / 2 - 17,
+                    scale: .3,
+                    opacity: 0,
+                    duration: .7,
+                    ease: 'power3.in'
+                });
+        }
+
+        /* ===================== MODAL ===================== */
+        function openModal(icon, text) {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-text').textContent = text;
+            document.getElementById('modal').classList.add('show');
+        }
+        function closeModal() { document.getElementById('modal').classList.remove('show'); }
+        document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+
+        /* ===================== SCROLL REVEAL ===================== */
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+            });
+        }, { threshold: .15 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        /* ===================== INIT ===================== */
+        (async function init() {
+            setSyncStatus('syncing');
+            await loadState();
+            renderStats();
+            renderMessages();
+            setSyncStatus('ok');
+
+            // فحص دوري كل 8 ثواني لجلب أي تحديثات من الطرف الآخر
+            setInterval(refreshFromServer, 8000);
+            // وأيضًا عند الرجوع لتبويب الصفحة
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) refreshFromServer();
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
